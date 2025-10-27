@@ -7,7 +7,7 @@ $handle = fopen($path, "r");
 
 //lettura righe
 $rows = [];
-while(($row = fgetcsv($handle)) !== false){
+while(($row = fgetcsv(stream: $handle, escape: "\\")) !== false){
     //qui renderizzzare il tag di apertura della riga della tabella
     $rows[] = $row;
 }
@@ -28,6 +28,7 @@ fclose($handle);
     <table>
     <?php
         $i = 0;
+
         while($i < count($rows)){
             echo "<tr>";
 
